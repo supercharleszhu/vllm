@@ -942,3 +942,17 @@ class BeamSearchParams(
     temperature: float = 0.0
     length_penalty: float = 1.0
     include_stop_str_in_output: bool = False
+
+    # Optional structured-output / custom-logits-processor plumbing. When set,
+    # `LLM.beam_search` forwards these into the internal `SamplingParams` it
+    # constructs for each per-step `_render_and_run_requests` call, so each
+    # beam's continuation goes through the same constraint pipeline as a
+    # non-beam-search request would.
+    #
+    # `structured_outputs` exposes the standard structured-output backends
+    # (xgrammar, outlines, lm-format-enforcer, guidance) for beam search.
+    # `extra_args` is the per-request bag custom `LogitsProcessor` instances
+    # registered via `LLM(logits_processors=[...])` read from. Both default to
+    # None; existing callers see no behavioral change.
+    structured_outputs: StructuredOutputsParams | None = None
+    extra_args: dict[str, Any] | None = None
